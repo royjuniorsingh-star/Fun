@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+.box {
+  background: rgba(255,255,255,0.15);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 350px;
+}
+
+button {
+  margin: 10px;
+  padding: 12px 22px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+
+.heart {
+  position: absolute;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="start">
+  <h1>Hey you ❤️</h1>
+  <p>Pick one 😌</p>
+  <button onclick="show('kiss')">💋 Kiss</button>
+  <button onclick="show('hug')">🤗 Hug</button>
+  <button onclick="show('cuddle')">🫶 Cuddle</button>
+</div>
+
+<div class="box hidden" id="msg"></div>
+
+<script>
+function show(type) {
+  document.getElementById("start").classList.add("hidden");
+  const m = document.getElementById("msg");
+  m.classList.remove("hidden");
+
+  let text =
+    type === "kiss" ? "💋 That kiss is full of love and reminds you that my heart is yours."
+    : type === "hug" ? "🤗 This hug is warm, safe, and lasts as long as you need."
+    : "🫶 This cuddle has no distance — just us.";
+
+  m.innerHTML = `
+    <h2>For You ❤️</h2>
+    <p>${text}</p>
+    <p>I love you my cutie pie mwahhhhhhhhh 🫶🏽♾️❤️</p>
+    <p>No matter what you choose… I choose you. Always.</p>
+  `;
+
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = "20px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
